@@ -16,6 +16,15 @@ localStorage**, and can be reopened, downloaded or deleted. There are no account
 or cloud sync. Clearing browser data, private mode, or changing the ngrok origin
 can make entries unavailable; download anything you want to retain.
 
+## Project workflow (OSEMN)
+
+The diagram follows the project from the four Kaggle audio datasets through
+cleaning, exploration, Whisper Large V3 feature extraction, supervised emotion
+classification, evaluation, and deployment in the live voice journal.
+Read down each column, then move to the next column on the right.
+
+![OSEMN workflow: data preparation, Whisper Large V3 and supervised emotion classification, evaluation, and live voice journal](docs/osemn-workflow.png)
+
 ## Architecture
 
 ```mermaid
