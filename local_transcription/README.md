@@ -34,9 +34,8 @@ Download entries for a portable copy. A storage failure does not claim success;
 download remains available. Save or download before a new entry or page refresh.
 
 The intended users are people who prefer speaking to typing personal reflections.
-Validate usefulness with actual volunteers; use non-sensitive sample reflections
-for demonstrations and avoid collecting private entries unnecessarily. The course
-still requires technical ASR evaluation and real user testing, not generated reviews.
+Validate usefulness with actual volunteers. Use non-sensitive sample reflections
+for demonstrations and avoid collecting private entries unnecessarily.
 
 ## Runtime and verification
 
@@ -53,7 +52,9 @@ A running server can be tested with `local_transcription/check_stream.py` using
 spoken English audio and `--require-emotion`. Synthetic replay previously verified
 both streams before Stop; it is not a real-user study or WER evaluation.
 
-The rubric still requires ASR WER, a baseline plus an experimental condition,
-responsiveness measurements, error analysis, at least five relevant real users,
-feedback analysis, and the eight-section report with AI usage log/declaration.
-See PROJECT_CRITERIA.md. This is a usable prototype, not a validated production system.
+The [ASR evaluation report](evaluation/REPORT.md) records clean and noisy WER,
+responsiveness, and transcription errors. The [Chrome demo screenshot](../docs/voice-journal-demo.png)
+shows the running app with synthetic speech. The remaining rubric evidence includes
+testing with at least five relevant real users, feedback analysis, and the
+eight-section technical report with the AI usage log and declaration.
+See [project criteria](PROJECT_CRITERIA.md).

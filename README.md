@@ -156,35 +156,57 @@ node local_transcription/test_waveform.cjs
 node local_transcription/test_mascot.cjs
 ```
 
-The [preliminary ASR report](local_transcription/evaluation/REPORT.md) compares clean
-speech with 20 dB and 10 dB synthetic noise. It uses one synthetic utterance and
-two runs per condition, not a real-user study. See the
-[evaluation instructions](local_transcription/evaluation/README.md) to reproduce
-it or supply a human recording and independently checked reference.
+### Windows demo
 
-See [runtime details](local_transcription/README.md) and
-[remaining project criteria](local_transcription/PROJECT_CRITERIA.md). Real-user
-testing, broader ASR evaluation, and live emotion validation remain outstanding.
+`Start transcription.cmd` launched the local server with Whisper Base and the
+updated emotion model on an RTX 4060 Laptop GPU. In Chrome, the microphone path
+displayed a waveform, provisional words, and a tone estimate before **Finish**.
+The demo also verified transcript correction, self-reported feeling, local save,
+reopening after reload, and JSON export. Chrome used the project's synthetic WAV
+as microphone input. [Live demo screenshot](docs/voice-journal-demo.png)
+
+### Streaming ASR results
+
+The Kaggle run replayed 24 held-out English clips from 14 speakers through the app's
+Whisper Base transcription engine in CPU INT8 mode. Each clip was replayed in both
+conditions at recording speed.
+
+| Condition | Pooled WER | Median first text | Median final delay | Text before replay ended |
+|---|---:|---:|---:|---:|
+| Clean | **7.14%** (10 edits / 140 words) | 2.95 s | 1.23 s | 11 / 24 |
+| 10 dB white noise | **23.57%** (33 edits / 140 words) | 2.94 s | 1.29 s | 12 / 24 |
+
+Noise increased WER by **16.43 percentage points**. First-text timing starts with
+the replay and includes the clip's leading silence. Final delay starts at the last
+frame. These timings cover buffering and inference on Kaggle and exclude the
+browser, microphone, network, and concurrent emotion inference. The
+[ASR report](local_transcription/evaluation/REPORT.md) includes p95 timings, word
+errors, and the earlier localhost replay with both models active. The
+[per-clip records](asr_evaluation/utterances.json) contain the references, hypotheses,
+alignments, and timings.
+
+The [remaining project criteria](local_transcription/PROJECT_CRITERIA.md) include
+target-user testing and the final report.
 
 ## Emotion training and saved model
 
 An eight-class speech emotion recognition project built with a frozen **Whisper Large V3 audio encoder** and a supervised neural classifier. It combines RAVDESS, CREMA-D, TESS, and SAVEE in an **OSEMN** workflow, with speaker-separated evaluation and an offline model export.
 
-The saved Kaggle run achieved **73.09% test accuracy** on **2,902 held-out recordings**, exceeding the project's 70% target on this split. The result measures performance on held-out speakers from the included corpora; it does not establish accuracy on spontaneous speech or new recording environments.
+The saved Kaggle run achieved **73.16% test accuracy** on **2,902 held-out recordings**, exceeding the project's 70% target on this split. The recordings contain acted expressions from the four included corpora.
 
-## Results
+## Emotion results
 
-Results below come from [`evaluation.json`](evaluation.json) and the executed [`notebook`](speech-emotion-recognition.ipynb).
+Results below come from [`evaluation.json`](evaluation.json), exported by the [Kaggle notebook](speech-emotion-recognition.ipynb).
 
 | Metric | Saved run |
 |---|---:|
-| Test accuracy | **73.09%** — 2,121 / 2,902 correct |
-| Balanced accuracy / mean class recall | 74.34% |
-| Macro F1 | 73.41% |
-| Weighted F1 | 72.27% |
-| Equal-source mean accuracy | 74.35% |
+| Test accuracy | **73.16%** (2,123 / 2,902 correct) |
+| Balanced accuracy / mean class recall | 74.40% |
+| Macro F1 | 73.48% |
+| Weighted F1 | 72.34% |
+| Equal-source mean accuracy | 74.39% |
 | Selected head | MLP, checkpoint from epoch 12 |
-| Selected-head validation accuracy | 77.66% |
+| Selected-head validation accuracy | 77.59% |
 | Offline export check | Passed in a fresh process |
 
 ### Performance by dataset
@@ -192,13 +214,13 @@ Results below come from [`evaluation.json`](evaluation.json) and the executed [`
 | Dataset | Test recordings | Accuracy | Macro F1 on present classes |
 |---|---:|---:|---:|
 | RAVDESS | 240 | 77.50% | 76.54% |
-| CREMA-D | 1,142 | 75.39% | 75.57% |
-| TESS | 1,400 | 70.36% | 64.40% |
+| CREMA-D | 1,142 | 75.31% | 75.49% |
+| TESS | 1,400 | 70.57% | 64.65% |
 | SAVEE | 120 | 74.17% | 74.40% |
 
 ![Held-out test confusion matrices: counts and class recall](confusion_matrix.png)
 
-**Main remaining errors:** 170 of 442 happy recordings were predicted as surprise, and 114 of 442 angry recordings were predicted as fear. Happy recall is **38.01%**, despite the overall accuracy exceeding 70%. Surprise recall is high at 91.09%, but its precision is only 56.25%. The full class report is included in the evaluation file.
+The model predicted surprise for 168 of 442 happy recordings and fear for 112 of 442 angry recordings. Happy had the lowest recall at **38.01%**. Surprise had 91.09% recall and 56.53% precision.
 
 ## Emotion labels and data
 
@@ -267,9 +289,9 @@ Audio → shared preprocessing → frozen Whisper Large V3 encoder
 - **Training:** AdamW, learning rate `3e-4`, weight decay `0.01`, class weighting, label smoothing `0.05`, and gradient clipping.
 - **Selection:** validation accuracy, then macro F1; maximum 60 epochs and early stopping after 10 epochs without improvement.
 - **Normalization:** fitted on training features only, with a fixed ±8-standard-deviation cap.
-- **Calibration:** a positive validation-fitted temperature of approximately `1.0831`, preserving the highest-scoring class.
+- **Calibration** uses a validation-fitted temperature of approximately `1.0828`, preserving the highest-scoring class.
 
-The linear head reached 77.59% validation accuracy; the MLP reached 77.66%. This small validation difference selected the MLP but is not evidence of a large or statistically established advantage.
+The MLP was selected at 77.59% validation accuracy. The linear head reached 77.39%. See the [training history](docs/kaggle_results/training_history.csv) and [training curves](docs/kaggle_results/training_curves.png).
 
 Whisper was pretrained for transcription, not these emotion labels. This project trains a separate emotion head on frozen audio features. It does not fine-tune the complete backbone or classify generated transcripts.
 
@@ -278,9 +300,9 @@ Whisper was pretrained for transcription, not these emotion labels. This project
 1. Upload [`speech-emotion-recognition.ipynb`](speech-emotion-recognition.ipynb) to Kaggle.
 2. Attach the four datasets below.
 3. Enable **Internet** and a **GPU**, start a fresh session, and run all cells.
-4. Download the three final outputs after the export check passes.
+4. Download `speech_emotion_recognition_results.zip` from the Output tab after the export check passes.
 
-The saved run used a **Tesla T4**. The notebook uses one GPU, starts with an encoder batch size of four, and reduces it on GPU memory exhaustion. The initial checkpoint download is several GB; full-dataset extraction may take hours. Features are cached under `/kaggle/temp` to support resuming within the same session.
+The notebook uses one GPU for the emotion pipeline, starts with an encoder batch size of four, and reduces it on GPU memory exhaustion. The initial checkpoint download is several GB and full-dataset extraction may take hours. Features are cached under `/kaggle/temp` to support resuming within the same session.
 
 Configured paths:
 
@@ -303,18 +325,22 @@ Speech Emotion Recognition/
 ├── speech-emotion-recognition.ipynb
 ├── evaluation.json
 ├── confusion_matrix.png
+├── asr_evaluation/             # Per-clip records from Kaggle
+├── docs/kaggle_results/        # Training history and development plots
 └── whisper_ser_deployment/    # Encoder, classifier, preprocessing, and inference code
 ```
 
-The notebook generates only three final Kaggle files:
+The notebook publishes one ZIP containing these results and model files:
 
 | Output | Purpose |
 |---|---|
-| `whisper_ser_deployment.zip` | Evaluated model weights, frontend, normalization, inference module, metadata, requirements, and audit. |
-| `evaluation.json` | Overall and per-source metrics, class report, split counts, and export-check status. |
+| `whisper_ser_deployment/` | Evaluated emotion model weights, frontend, normalization, inference module, metadata, requirements, and data audit. |
+| `evaluation.json` | Emotion metrics and class report, plus streaming ASR WER, responsiveness, and example errors for clean and noisy speech. |
 | `confusion_matrix.png` | Test counts and class recall. |
+| `asr_evaluation/` | Per-clip references, hypotheses, and timings in JSON and CSV, with word-level alignments in JSON. |
+| `training_history.csv` and development/training plots | Emotion training history and development-set diagnostics. |
 
-**The extracted deployment bundle is included in `whisper_ser_deployment/`.** Model weights are stored with Git LFS. The saved evaluation records a successful offline export check. The notebook can also regenerate the deployment ZIP.
+The model at `whisper_ser_deployment/` uses the saved run's weights, normalization, and calibration. Git LFS stores the weights. The project predictor supports both file input and in-memory microphone audio for the voice journal.
 
 ## Use the exported model
 
@@ -327,7 +353,7 @@ cd speech-emotion-recognition
 git lfs pull
 ```
 
-The encoder weights are approximately 1.27 GB. Alternatively, extract the deployment ZIP produced by the notebook next to your application. Install the bundle's requirements in a dedicated environment, using the PyTorch build appropriate to your CPU or GPU:
+The encoder weights are approximately 1.27 GB. To use a fresh Kaggle export, extract `whisper_ser_deployment/` from the results ZIP next to your application. Install the bundle's requirements in a dedicated environment, using the PyTorch build appropriate to your CPU or GPU:
 
 ```bash
 python -m pip install -r whisper_ser_deployment/requirements.txt

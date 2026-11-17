@@ -16,25 +16,25 @@
   "validation_selection": [
     {
       "name": "linear",
-      "best_epoch": 26,
-      "val_accuracy": 0.7759308510638298,
-      "val_macro_f1": 0.7764197328767624
+      "best_epoch": 23,
+      "val_accuracy": 0.773936170212766,
+      "val_macro_f1": 0.7807479094675478
     },
     {
       "name": "mlp",
       "best_epoch": 12,
-      "val_accuracy": 0.776595744680851,
-      "val_macro_f1": 0.7817970648437277
+      "val_accuracy": 0.7759308510638298,
+      "val_macro_f1": 0.781286666078685
     }
   ],
   "test": {
     "n": 2902,
-    "accuracy": 0.7308752584424535,
-    "balanced_accuracy_present_classes": 0.7434422981777629,
-    "macro_f1_present_classes": 0.7341081923364763
+    "accuracy": 0.7315644383184011,
+    "balanced_accuracy_present_classes": 0.743988051029099,
+    "macro_f1_present_classes": 0.7347964476042181
   },
-  "test_macro_f1_all_eight": 0.7341081923364763,
-  "test_log_loss": 0.8119134762642948,
+  "test_macro_f1_all_eight": 0.7347964476042181,
+  "test_log_loss": 0.8119444923401786,
   "by_source": {
     "RAVDESS": {
       "n": 240,
@@ -44,15 +44,15 @@
     },
     "CREMA-D": {
       "n": 1142,
-      "accuracy": 0.7539404553415061,
-      "balanced_accuracy_present_classes": 0.7561031782588667,
-      "macro_f1_present_classes": 0.755692557951658
+      "accuracy": 0.7530647985989493,
+      "balanced_accuracy_present_classes": 0.7551051742668508,
+      "macro_f1_present_classes": 0.7548506711365718
     },
     "TESS": {
       "n": 1400,
-      "accuracy": 0.7035714285714286,
-      "balanced_accuracy_present_classes": 0.7035714285714286,
-      "macro_f1_present_classes": 0.6440154358297782
+      "accuracy": 0.7057142857142857,
+      "balanced_accuracy_present_classes": 0.7057142857142857,
+      "macro_f1_present_classes": 0.6465283720741304
     },
     "SAVEE": {
       "n": 120,
@@ -61,12 +61,12 @@
       "macro_f1_present_classes": 0.7440148561116303
     }
   },
-  "equal_source_mean_accuracy": 0.7435446376449004,
+  "equal_source_mean_accuracy": 0.7438614377449754,
   "classification_report": {
     "angry": {
-      "precision": 0.9141914191419142,
-      "recall": 0.6266968325791855,
-      "f1-score": 0.7436241610738255,
+      "precision": 0.9150326797385621,
+      "recall": 0.6334841628959276,
+      "f1-score": 0.7486631016042781,
       "support": 442.0
     },
     "calm": {
@@ -76,62 +76,62 @@
       "support": 32.0
     },
     "disgust": {
-      "precision": 0.7369439071566731,
+      "precision": 0.7341040462427746,
       "recall": 0.8619909502262444,
-      "f1-score": 0.794577685088634,
+      "f1-score": 0.7929240374609782,
       "support": 442.0
     },
     "fear": {
-      "precision": 0.6631944444444444,
+      "precision": 0.6655052264808362,
       "recall": 0.8642533936651584,
-      "f1-score": 0.75049115913556,
+      "f1-score": 0.7519685039370079,
       "support": 442.0
     },
     "happy": {
-      "precision": 0.7813953488372093,
+      "precision": 0.7850467289719626,
       "recall": 0.38009049773755654,
-      "f1-score": 0.5114155251141552,
+      "f1-score": 0.5121951219512195,
       "support": 442.0
     },
     "neutral": {
-      "precision": 0.8433420365535248,
-      "recall": 0.7820823244552058,
-      "f1-score": 0.8115577889447236,
+      "precision": 0.8429319371727748,
+      "recall": 0.7796610169491526,
+      "f1-score": 0.810062893081761,
       "support": 413.0
     },
     "sad": {
-      "precision": 0.7074688796680498,
+      "precision": 0.7060041407867494,
       "recall": 0.7714932126696833,
-      "f1-score": 0.7380952380952381,
+      "f1-score": 0.7372972972972973,
       "support": 442.0
     },
     "surprise": {
-      "precision": 0.5625,
+      "precision": 0.5653266331658291,
       "recall": 0.9109311740890689,
-      "f1-score": 0.6955177743431221,
+      "f1-score": 0.6976744186046512,
       "support": 247.0
     },
-    "accuracy": 0.7308752584424535,
+    "accuracy": 0.7315644383184011,
     "macro avg": {
-      "precision": 0.7665141198598424,
-      "recall": 0.7434422981777629,
-      "f1-score": 0.7341081923364763,
+      "precision": 0.7671285394545515,
+      "recall": 0.743988051029099,
+      "f1-score": 0.7347964476042181,
       "support": 2902.0
     },
     "weighted avg": {
-      "precision": 0.7573356203662344,
-      "recall": 0.7308752584424535,
-      "f1-score": 0.7227205656091965,
+      "precision": 0.7578984346672669,
+      "recall": 0.7315644383184011,
+      "f1-score": 0.7234292068827191,
       "support": 2902.0
     }
   },
   "confusion_matrix": [
     [
-      277,
+      280,
       0,
       15,
-      114,
-      21,
+      112,
+      20,
       9,
       2,
       4
@@ -169,12 +169,12 @@
     [
       17,
       0,
-      34,
+      36,
       18,
       168,
       22,
       13,
-      170
+      168
     ],
     [
       1,
@@ -182,8 +182,8 @@
       6,
       9,
       9,
-      323,
-      64,
+      322,
+      65,
       1
     ],
     [
@@ -207,7 +207,7 @@
       225
     ]
   ],
-  "temperature": 1.0830575628938528,
+  "temperature": 1.082831000891626,
   "target_over_70_percent_met": true,
   "audit_counts": {
     "accepted": 12154,
@@ -265,5 +265,532 @@
     "Known corpora/scripts; not a new-domain test",
     "Cross-corpus speaker aliases and pretraining overlap are not independently verified"
   ],
+  "asr": {
+    "model_id": "Systran/faster-whisper-base",
+    "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+    "engine_sha256": "0012cfdc221fd58908c99134360789f46acc43f77e7d2a1af279a922d71509fe",
+    "language": "en",
+    "runtime": {
+      "device": "cpu",
+      "compute_type": "int8",
+      "cpu_threads": 4,
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "python": "3.13.16",
+      "machine": "x86_64",
+      "logical_cpus": 4,
+      "packages": {
+        "faster-whisper": "1.2.1",
+        "ctranslate2": "4.8.2",
+        "onnxruntime": "1.32.0",
+        "numpy": "2.1.3",
+        "soundfile": "0.13.1",
+        "soxr": "1.1.0"
+      }
+    },
+    "design": {
+      "seed": 42,
+      "clips_per_script": 4,
+      "clips": 24,
+      "reference_scripts": {
+        "RAVDESS": {
+          "01": "Kids are talking by the door.",
+          "02": "Dogs are sitting by the door."
+        },
+        "CREMA-D": {
+          "IEO": "It's eleven o'clock.",
+          "IWW": "I wonder what this is about.",
+          "ITH": "I think I have a doctor's appointment.",
+          "WSI": "We'll stop in a couple of minutes."
+        }
+      },
+      "reference_sources": {
+        "RAVDESS": "https://zenodo.org/records/1188976",
+        "CREMA-D": "https://github.com/CheyneyComputerScience/CREMA-D/blob/master/docs/README.md#filename-labeling-conventions"
+      },
+      "selection": "Speaker-disjoint test split of the SER experiment; seeded sampling of distinct speakers per script, then one eligible clip per speaker.",
+      "conditions": {
+        "clean": null,
+        "noise_10dB": 10
+      },
+      "noise": "Paired stationary Gaussian white noise. SNR measured over the full waveform. Seed is selection seed plus clip index.",
+      "order": "Alternating clean-first and noise-first per clip. Model warmed up before measurements.",
+      "audio_input": "Full WAV decoded with SoundFile, channel mean, SoXR HQ resampling to 16 kHz as needed.",
+      "rate_hz": 16000,
+      "frame_samples": 3200,
+      "inference_wait_seconds": 0.9,
+      "normalization": "English case/punctuation normalization; retain internal apostrophes; no number expansion.",
+      "wer_definition": "Pooled (S + D + I) / N. WER is a fraction and may exceed 1.",
+      "latency_definition": "First nonempty text from replay start and final ASR delay from last frame; seconds. Missing first text is null and excluded from first-text percentiles."
+    },
+    "conditions": {
+      "clean": {
+        "utterances": 24,
+        "speakers": 14,
+        "S": 7,
+        "D": 1,
+        "I": 2,
+        "N": 140,
+        "wer": 0.07142857142857142,
+        "first_text_observed": 24,
+        "first_text_median_seconds": 2.950553232499942,
+        "first_text_p95_seconds": 3.0118880175502682,
+        "partial_before_stop_count": 11,
+        "changed_updates_before_stop_median": 0.0,
+        "final_after_stop_median_seconds": 1.2283788694999203,
+        "final_after_stop_p95_seconds": 1.965862561100152,
+        "common_edits": [
+          {
+            "type": "I",
+            "reference": "",
+            "hypothesis": "a",
+            "count": 2
+          },
+          {
+            "type": "S",
+            "reference": "eleven",
+            "hypothesis": "little",
+            "count": 2
+          },
+          {
+            "type": "S",
+            "reference": "eleven",
+            "hypothesis": "11",
+            "count": 2
+          },
+          {
+            "type": "S",
+            "reference": "o'clock",
+            "hypothesis": "clock",
+            "count": 1
+          },
+          {
+            "type": "D",
+            "reference": "it's",
+            "hypothesis": "",
+            "count": 1
+          },
+          {
+            "type": "S",
+            "reference": "o'clock",
+            "hypothesis": "quack",
+            "count": 1
+          },
+          {
+            "type": "S",
+            "reference": "stop",
+            "hypothesis": "start",
+            "count": 1
+          }
+        ],
+        "examples": [
+          {
+            "source": "CREMA-D",
+            "relative_path": "1021_IEO_SAD_HI.wav",
+            "reference": "It's eleven o'clock.",
+            "hypothesis": "It's a little clock.",
+            "edit": {
+              "type": "S",
+              "reference": "eleven",
+              "hypothesis": "little"
+            }
+          },
+          {
+            "source": "CREMA-D",
+            "relative_path": "1035_IEO_FEA_LO.wav",
+            "reference": "It's eleven o'clock.",
+            "hypothesis": "11 o'clock.",
+            "edit": {
+              "type": "D",
+              "reference": "it's",
+              "hypothesis": ""
+            }
+          },
+          {
+            "source": "CREMA-D",
+            "relative_path": "1021_IEO_SAD_HI.wav",
+            "reference": "It's eleven o'clock.",
+            "hypothesis": "It's a little clock.",
+            "edit": {
+              "type": "I",
+              "reference": "",
+              "hypothesis": "a"
+            }
+          }
+        ]
+      },
+      "noise_10dB": {
+        "utterances": 24,
+        "speakers": 14,
+        "S": 19,
+        "D": 5,
+        "I": 9,
+        "N": 140,
+        "wer": 0.2357142857142857,
+        "first_text_observed": 24,
+        "first_text_median_seconds": 2.9360619790002147,
+        "first_text_p95_seconds": 3.0229911468000408,
+        "partial_before_stop_count": 12,
+        "changed_updates_before_stop_median": 0.5,
+        "final_after_stop_median_seconds": 1.2875567554999634,
+        "final_after_stop_p95_seconds": 2.1072016579498265,
+        "common_edits": [
+          {
+            "type": "I",
+            "reference": "",
+            "hypothesis": "i'm",
+            "count": 2
+          },
+          {
+            "type": "S",
+            "reference": "it's",
+            "hypothesis": "going",
+            "count": 2
+          },
+          {
+            "type": "S",
+            "reference": "eleven",
+            "hypothesis": "to",
+            "count": 2
+          },
+          {
+            "type": "D",
+            "reference": "i",
+            "hypothesis": "",
+            "count": 2
+          },
+          {
+            "type": "S",
+            "reference": "stop",
+            "hypothesis": "start",
+            "count": 2
+          },
+          {
+            "type": "I",
+            "reference": "",
+            "hypothesis": "that's",
+            "count": 1
+          },
+          {
+            "type": "I",
+            "reference": "",
+            "hypothesis": "what",
+            "count": 1
+          },
+          {
+            "type": "S",
+            "reference": "o'clock",
+            "hypothesis": "do",
+            "count": 1
+          },
+          {
+            "type": "I",
+            "reference": "",
+            "hypothesis": "good",
+            "count": 1
+          },
+          {
+            "type": "I",
+            "reference": "",
+            "hypothesis": "to",
+            "count": 1
+          }
+        ],
+        "examples": [
+          {
+            "source": "CREMA-D",
+            "relative_path": "1021_IEO_SAD_HI.wav",
+            "reference": "It's eleven o'clock.",
+            "hypothesis": "That's what I'm going to do.",
+            "edit": {
+              "type": "S",
+              "reference": "it's",
+              "hypothesis": "going"
+            }
+          },
+          {
+            "source": "CREMA-D",
+            "relative_path": "1035_ITH_FEA_XX.wav",
+            "reference": "I think I have a doctor's appointment.",
+            "hypothesis": "Doctor's appointment.",
+            "edit": {
+              "type": "D",
+              "reference": "i",
+              "hypothesis": ""
+            }
+          },
+          {
+            "source": "CREMA-D",
+            "relative_path": "1021_IEO_SAD_HI.wav",
+            "reference": "It's eleven o'clock.",
+            "hypothesis": "That's what I'm going to do.",
+            "edit": {
+              "type": "I",
+              "reference": "",
+              "hypothesis": "that's"
+            }
+          }
+        ]
+      }
+    },
+    "by_source": {
+      "RAVDESS": {
+        "clean": {
+          "utterances": 8,
+          "speakers": 4,
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 48,
+          "wer": 0.0,
+          "first_text_observed": 8,
+          "first_text_median_seconds": 2.905528285999935,
+          "first_text_p95_seconds": 2.951553506750156,
+          "partial_before_stop_count": 8,
+          "changed_updates_before_stop_median": 1.0,
+          "final_after_stop_median_seconds": 1.119580722499677,
+          "final_after_stop_p95_seconds": 1.271708669749978,
+          "common_edits": [],
+          "examples": []
+        },
+        "noise_10dB": {
+          "utterances": 8,
+          "speakers": 4,
+          "S": 0,
+          "D": 0,
+          "I": 0,
+          "N": 48,
+          "wer": 0.0,
+          "first_text_observed": 8,
+          "first_text_median_seconds": 2.8931482215000415,
+          "first_text_p95_seconds": 2.937264429400261,
+          "partial_before_stop_count": 8,
+          "changed_updates_before_stop_median": 1.0,
+          "final_after_stop_median_seconds": 1.1341842639999413,
+          "final_after_stop_p95_seconds": 1.9088906635999132,
+          "common_edits": [],
+          "examples": []
+        }
+      },
+      "CREMA-D": {
+        "clean": {
+          "utterances": 16,
+          "speakers": 10,
+          "S": 7,
+          "D": 1,
+          "I": 2,
+          "N": 92,
+          "wer": 0.10869565217391304,
+          "first_text_observed": 16,
+          "first_text_median_seconds": 2.9585289529998136,
+          "first_text_p95_seconds": 3.0181336067502116,
+          "partial_before_stop_count": 3,
+          "changed_updates_before_stop_median": 0.0,
+          "final_after_stop_median_seconds": 1.4895831419999013,
+          "final_after_stop_p95_seconds": 2.0541854132501385,
+          "common_edits": [
+            {
+              "type": "I",
+              "reference": "",
+              "hypothesis": "a",
+              "count": 2
+            },
+            {
+              "type": "S",
+              "reference": "eleven",
+              "hypothesis": "little",
+              "count": 2
+            },
+            {
+              "type": "S",
+              "reference": "eleven",
+              "hypothesis": "11",
+              "count": 2
+            },
+            {
+              "type": "S",
+              "reference": "o'clock",
+              "hypothesis": "clock",
+              "count": 1
+            },
+            {
+              "type": "D",
+              "reference": "it's",
+              "hypothesis": "",
+              "count": 1
+            },
+            {
+              "type": "S",
+              "reference": "o'clock",
+              "hypothesis": "quack",
+              "count": 1
+            },
+            {
+              "type": "S",
+              "reference": "stop",
+              "hypothesis": "start",
+              "count": 1
+            }
+          ],
+          "examples": [
+            {
+              "source": "CREMA-D",
+              "relative_path": "1021_IEO_SAD_HI.wav",
+              "reference": "It's eleven o'clock.",
+              "hypothesis": "It's a little clock.",
+              "edit": {
+                "type": "S",
+                "reference": "eleven",
+                "hypothesis": "little"
+              }
+            },
+            {
+              "source": "CREMA-D",
+              "relative_path": "1035_IEO_FEA_LO.wav",
+              "reference": "It's eleven o'clock.",
+              "hypothesis": "11 o'clock.",
+              "edit": {
+                "type": "D",
+                "reference": "it's",
+                "hypothesis": ""
+              }
+            },
+            {
+              "source": "CREMA-D",
+              "relative_path": "1021_IEO_SAD_HI.wav",
+              "reference": "It's eleven o'clock.",
+              "hypothesis": "It's a little clock.",
+              "edit": {
+                "type": "I",
+                "reference": "",
+                "hypothesis": "a"
+              }
+            }
+          ]
+        },
+        "noise_10dB": {
+          "utterances": 16,
+          "speakers": 10,
+          "S": 19,
+          "D": 5,
+          "I": 9,
+          "N": 92,
+          "wer": 0.358695652173913,
+          "first_text_observed": 16,
+          "first_text_median_seconds": 2.9569598650000444,
+          "first_text_p95_seconds": 3.287443531250119,
+          "partial_before_stop_count": 4,
+          "changed_updates_before_stop_median": 0.0,
+          "final_after_stop_median_seconds": 1.5440951250000126,
+          "final_after_stop_p95_seconds": 1.9784016697499283,
+          "common_edits": [
+            {
+              "type": "I",
+              "reference": "",
+              "hypothesis": "i'm",
+              "count": 2
+            },
+            {
+              "type": "S",
+              "reference": "it's",
+              "hypothesis": "going",
+              "count": 2
+            },
+            {
+              "type": "S",
+              "reference": "eleven",
+              "hypothesis": "to",
+              "count": 2
+            },
+            {
+              "type": "D",
+              "reference": "i",
+              "hypothesis": "",
+              "count": 2
+            },
+            {
+              "type": "S",
+              "reference": "stop",
+              "hypothesis": "start",
+              "count": 2
+            },
+            {
+              "type": "I",
+              "reference": "",
+              "hypothesis": "that's",
+              "count": 1
+            },
+            {
+              "type": "I",
+              "reference": "",
+              "hypothesis": "what",
+              "count": 1
+            },
+            {
+              "type": "S",
+              "reference": "o'clock",
+              "hypothesis": "do",
+              "count": 1
+            },
+            {
+              "type": "I",
+              "reference": "",
+              "hypothesis": "good",
+              "count": 1
+            },
+            {
+              "type": "I",
+              "reference": "",
+              "hypothesis": "to",
+              "count": 1
+            }
+          ],
+          "examples": [
+            {
+              "source": "CREMA-D",
+              "relative_path": "1021_IEO_SAD_HI.wav",
+              "reference": "It's eleven o'clock.",
+              "hypothesis": "That's what I'm going to do.",
+              "edit": {
+                "type": "S",
+                "reference": "it's",
+                "hypothesis": "going"
+              }
+            },
+            {
+              "source": "CREMA-D",
+              "relative_path": "1035_ITH_FEA_XX.wav",
+              "reference": "I think I have a doctor's appointment.",
+              "hypothesis": "Doctor's appointment.",
+              "edit": {
+                "type": "D",
+                "reference": "i",
+                "hypothesis": ""
+              }
+            },
+            {
+              "source": "CREMA-D",
+              "relative_path": "1021_IEO_SAD_HI.wav",
+              "reference": "It's eleven o'clock.",
+              "hypothesis": "That's what I'm going to do.",
+              "edit": {
+                "type": "I",
+                "reference": "",
+                "hypothesis": "that's"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "noisy_minus_clean_wer_percentage_points": 16.428571428571427,
+    "utterance_details": "asr_evaluation/utterances.json",
+    "limitations": [
+      "Acted English speech with six intended scripts. Individual performances may deviate from scripts.",
+      "Synthetic white noise represents one controlled interference condition.",
+      "TESS and SAVEE are outside this transcript benchmark. Four sources still enter the emotion evaluation.",
+      "Engine-level timing on Kaggle excludes browser, microphone, WebSocket and concurrent emotion inference.",
+      "The sample supports descriptive comparisons on these clips. Pretraining data overlap is unknown."
+    ]
+  },
   "offline_export_check": "passed: fresh process, local weights, matching class/probabilities"
 }

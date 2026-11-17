@@ -1,5 +1,9 @@
 # Preliminary streaming ASR experiment
 
+The [evaluation report](REPORT.md) includes the current Kaggle results on 24
+held-out speech clips. The instructions below reproduce the earlier localhost
+replay through the app with both inference models active.
+
 This experiment replays one synthetic English utterance through the running app
 at real-time pace. It compares clean audio with additive stationary Gaussian white
 noise at 20 dB and 10 dB SNR (lower SNR means stronger noise). Each condition runs

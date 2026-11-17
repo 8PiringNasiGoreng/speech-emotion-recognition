@@ -30,7 +30,7 @@
     "encoder_batch_size": 4,
     "normalization_clip": 8.0
   },
-  "temperature": 1.0830575628938528,
+  "temperature": 1.082831000891626,
   "feature_layout": [
     "mean_1280",
     "std_1280",
@@ -40,24 +40,24 @@
   "selected_head": "mlp",
   "selected_epoch": 12,
   "seed": 42,
-  "feature_fingerprint": "8f6e79949ee93fc9560212a789f8d8efca2163af5c7faa7b3d370896cb764800",
+  "feature_fingerprint": "191691e854aafa25115c328b6f68438a5c8abbf1f9782f3ce3fc8f0c5ab25ecd",
   "packages": {
-    "numpy": "2.0.2",
+    "numpy": "2.1.3",
     "pandas": "2.3.3",
     "scipy": "1.16.3",
-    "torch": "2.10.0+cu128",
+    "torch": "2.11.0+cu130",
     "transformers": "4.49.0",
     "accelerate": "1.4.0",
     "huggingface-hub": "0.36.2",
-    "safetensors": "0.7.0",
+    "safetensors": "0.8.0",
     "librosa": "0.11.0",
     "soundfile": "0.13.1",
-    "soxr": "1.0.0",
+    "soxr": "1.1.0",
     "scikit-learn": "1.6.1",
     "imageio-ffmpeg": "0.6.0"
   },
-  "python_version": "3.12.13",
+  "python_version": "3.13.16",
   "extraction_precision": "FP16 GPU",
-  "test_accuracy": 0.7308752584424535,
+  "test_accuracy": 0.7315644383184011,
   "split_policy": "source-aware speaker separation; TESS 1 train / 0 validation / 1 test"
 }

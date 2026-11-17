@@ -1,9 +1,9 @@
 # Whisper Large V3 speech emotion model
 
 Model: openai/whisper-large-v3 @ 06f233fe06e710322aca913c1bc4249a0d71fce1. Frozen full audio encoder with a supervised mlp head.
-Eight labels: angry, calm, disgust, fear, happy, neutral, sad, surprise. Test accuracy from this run: 0.7309.
+Eight labels: angry, calm, disgust, fear, happy, neutral, sad, surprise. Test accuracy from this run: 0.7316.
 This is an acted-speech course/research prototype, not a validated assessment of a person's
-internal state. Read evaluation.json for per-source results and class support. Confidence
+internal state. Read the accompanying evaluation.json for per-source results and class support. Confidence
 is approximate; unknown emotions, noise, or non-speech may still receive confident labels.
 
 Install requirements.txt, selecting the appropriate CPU/CUDA PyTorch wheel for your machine.
