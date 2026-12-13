@@ -39,14 +39,18 @@ class EmotionService:
 
     async def start(self):
         root = Path(__file__).resolve().parent
-        python = Path(os.environ.get('EMOTION_PYTHON', str(root.parent / '.venv-emotion' / 'Scripts' / 'python.exe')))
+        scripts_dir = 'Scripts' if os.name == 'nt' else 'bin'
+        executable = 'python.exe' if os.name == 'nt' else 'python'
+        default_python = root.parent / '.venv-emotion' / scripts_dir / executable
+        python = Path(os.environ.get('EMOTION_PYTHON', str(default_python)))
         try:
             if not python.is_file():
-                raise RuntimeError('Run Setup emotion.cmd to enable emotion detection.')
+                raise RuntimeError(f'Emotion Python interpreter not found: {python}')
             env = os.environ.copy()
-            # Do not inherit the ASR process's injected CUDA 12 DLL directories.
-            env['PATH'] = os.pathsep.join(p for p in env.get('PATH', '').split(os.pathsep)
-                                         if 'site-packages' + os.sep + 'nvidia' not in p.lower())
+            library_path = 'PATH' if os.name == 'nt' else 'LD_LIBRARY_PATH'
+            env[library_path] = os.pathsep.join(
+                p for p in env.get(library_path, '').split(os.pathsep)
+                if 'site-packages' + os.sep + 'nvidia' not in p.lower())
             self.process = await asyncio.create_subprocess_exec(str(python), '-u', str(root/'emotion_worker.py'),
                 stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, env=env)
             self.status = json.loads(await asyncio.wait_for(self.process.stdout.readline(), 180))

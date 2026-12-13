@@ -1,3 +1,12 @@
+---
+title: Voice Journal
+emoji: 🎙️
+colorFrom: blue
+colorTo: purple
+sdk: docker
+app_port: 7860
+---
+
 # Voice Journal — Local Speech Recognition and Emotion Reflection
 
 ## Personal voice journal
@@ -129,6 +138,20 @@ model, so live recording, transcription, and emotion estimates are unavailable
 on that deployment. Keep the Vercel project root at the repository root, use the
 **Other** framework preset, and leave the build command and output directory
 empty when importing the GitHub repository.
+
+### Full deployment on Hugging Face Spaces
+
+This repository includes a Docker setup for running the page, FastAPI server,
+and both models in one Hugging Face Space. Create a **Docker Space**, push this
+repository, then select GPU hardware suitable for Whisper Large V3. The image
+downloads the pinned faster-whisper Base model during its build and uses separate
+Python environments for ASR and emotion inference.
+
+Before building, make sure Git LFS contains the actual
+`whisper_ser_deployment/encoder/model.safetensors` file. It is required by the
+emotion classifier; the Docker build stops with an explicit error if it is
+missing. The Space serves the app on port 7860. Model loading can take time, and
+the `/health` endpoint should report both ASR and emotion as ready before use.
 
 ### Optional phone testing
 
