@@ -19,15 +19,19 @@ import numpy as np
 import soxr
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
+from fastapi.middleware.cors import CORSMiddleware
 from faster_whisper import WhisperModel
 from engine import TranscriptBuffer, decode, RATE
 from emotion import EmotionService, EmotionWindow
-from origins import allowed_origin
+from origins import allowed_origin, valid_access_token
 
 model = None
 model_status = {"ready": False, "message": "Loading local model…", "device": "", "model": "base"}
 capture_lock = asyncio.Lock()
 emotion_service = EmotionService()
+access_token = os.environ.get("APP_ACCESS_TOKEN", "").strip()
+if access_token and (len(access_token) < 32 or not access_token.isascii()):
+    raise RuntimeError("APP_ACCESS_TOKEN must contain at least 32 ASCII characters.")
 
 
 def load_model():
@@ -72,6 +76,11 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None)
+cors_origins = [origin.strip() for origin in os.environ.get("APP_ALLOWED_ORIGINS", "").split(",")
+                if origin.strip()]
+if cors_origins:
+    app.add_middleware(CORSMiddleware, allow_origins=cors_origins,
+                       allow_methods=["GET"], allow_headers=[])
 
 
 @app.get("/")
@@ -91,12 +100,25 @@ def health():
 
 @app.websocket("/stream")
 async def stream(ws: WebSocket):
-    # ngrok preserves Host by default. Keep browser connections same-origin.
     origin = ws.headers.get("origin")
     if not allowed_origin(origin, ws.headers.get('host'), os.environ.get('APP_ALLOWED_ORIGINS', '')):
         await ws.close(code=1008)
         return
     await ws.accept()
+    if access_token:
+        try:
+            auth = await asyncio.wait_for(ws.receive_json(), timeout=10)
+        except asyncio.TimeoutError:
+            await ws.send_json({"type": "error", "message": "Access token required."})
+            await ws.close(code=1008)
+            return
+        except WebSocketDisconnect:
+            return
+        if (not isinstance(auth, dict) or auth.get("type") != "auth"
+                or not valid_access_token(access_token, auth.get("token"))):
+            await ws.send_json({"type": "error", "message": "Access denied. Check the model server token."})
+            await ws.close(code=1008)
+            return
     if not model_status["ready"] or capture_lock.locked():
         await ws.send_json({"type": "error", "message": "Model is loading or another recording is active."})
         await ws.close()

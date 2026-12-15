@@ -130,14 +130,37 @@ Wait for the models to load; ASR may become ready before the emotion worker.
 Press **Ctrl+C** in the terminal to stop. Kaggle and a Hugging Face token are not
 needed at runtime once the models have been downloaded.
 
-### Static preview on Vercel
+### Vercel web with local inference
 
-The Vercel configuration serves the journal page and its audio worklet as a
-static preview. It does **not** run the FastAPI/WebSocket server or either speech
-model, so live recording, transcription, and emotion estimates are unavailable
-on that deployment. Keep the Vercel project root at the repository root, use the
+Vercel serves the static journal page; transcription and emotion inference stay
+on your PC. Set the Vercel project root to the repository root, choose the
 **Other** framework preset, and leave the build command and output directory
-empty when importing the GitHub repository.
+empty. Import the repository from the Vercel dashboard and deploy; `vercel.json`
+routes the site to the journal page. The Vercel upload allowlist contains only
+that page, its audio worklet, and the route configuration, so the model files
+and datasets stay local. The PC must remain on with both models ready.
+
+For remote access, start the local server with an exact Vercel origin and a
+random access token in the same PowerShell session:
+
+```powershell
+$bytes = New-Object byte[] 32
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+$env:APP_ACCESS_TOKEN = [Convert]::ToBase64String($bytes)
+$rng.Dispose()
+Write-Output $env:APP_ACCESS_TOKEN
+$env:APP_ALLOWED_ORIGINS = 'https://your-project.vercel.app'
+& '.\Start transcription.cmd'
+```
+
+In another terminal, run `ngrok http 8765`. On the Vercel page, open
+**Connect to your PC model server**, enter the tunnel's HTTPS URL and the token
+shown by `$env:APP_ACCESS_TOKEN`, then connect. Do not put the token in source
+code, a Vercel environment variable, or a URL. Allow each exact Vercel origin
+you use; do not use `*`. The backend checks both the browser origin and token.
+The browser sends microphone audio directly to the PC through the tunnel; Vercel
+does not receive model input or run inference. Close the tunnel when finished.
 
 ### Full deployment on Hugging Face Spaces
 
@@ -155,10 +178,10 @@ the `/health` endpoint should report both ASR and emotion as ready before use.
 
 ### Optional phone testing
 
-Run `ngrok http 8765` in another terminal and open its **HTTPS** URL on the phone.
-Keep default Host forwarding; the UI uses WSS automatically. Stop any PC recording
-before starting on the phone. The tunnel exposes this single-user prototype;
-close ngrok when testing ends.
+For local phone testing, run `ngrok http 8765` in another terminal and open its
+**HTTPS** URL. Keep default Host forwarding; the UI uses WSS automatically.
+For the Vercel page, follow the authenticated setup above. Stop any PC recording
+before starting on another device. Close ngrok when testing ends.
 
 ### Troubleshooting
 

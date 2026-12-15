@@ -1,5 +1,5 @@
 import unittest
-from origins import allowed_origin
+from origins import allowed_origin, valid_access_token
 
 
 class OriginTests(unittest.TestCase):
@@ -19,3 +19,11 @@ class OriginTests(unittest.TestCase):
     def test_explicit_proxy_override(self):
         self.assertTrue(allowed_origin('https://example.com', 'localhost:8765', 'https://example.com'))
         self.assertFalse(allowed_origin('https://other.com', 'localhost:8765', 'https://example.com'))
+
+    def test_access_token(self):
+        token = 'a' * 32
+        self.assertTrue(valid_access_token(token, token))
+        self.assertFalse(valid_access_token(token, 'b' * 32))
+        self.assertFalse(valid_access_token(token, None))
+        self.assertFalse(valid_access_token(token, 'é' * 32))
+        self.assertFalse(valid_access_token('', token))

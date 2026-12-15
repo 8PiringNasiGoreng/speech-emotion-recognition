@@ -1,4 +1,5 @@
 """Allow the app's own HTTPS host, not arbitrary cross-origin browser pages."""
+import hmac
 from urllib.parse import urlsplit
 
 
@@ -17,3 +18,9 @@ def allowed_origin(origin, host, extra_origins=''):
                 and not parsed.path and not parsed.query and not parsed.fragment)
     except ValueError:
         return False
+
+
+def valid_access_token(expected, presented):
+    return (isinstance(expected, str) and expected.isascii() and bool(expected)
+            and isinstance(presented, str) and presented.isascii()
+            and hmac.compare_digest(expected, presented))

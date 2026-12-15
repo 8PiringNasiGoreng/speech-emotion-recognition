@@ -1,5 +1,7 @@
 /hf_space/
 /.venv-transcription/
+/.vercel/
 /.venv-emotion/
 /local_transcription/models/
 **/__pycache__/
+.vercel

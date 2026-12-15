@@ -94,11 +94,12 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-v
 @keyframes companion-rainbow{from{offset-distance:0%}to{offset-distance:100%}}
 @media(prefers-reduced-motion:reduce){.mascot::before,.mascot::after,.mascot *::before,.mascot *::after{animation:none!important;transition:none!important}.rainbow-spark{offset-distance:50%}}
 @media(max-width:550px){.tone-companion{gap:12px}.mascot{flex-basis:116px}.mascot-face{left:0;right:0}.tone-companion strong{font-size:20px}}@media(prefers-reduced-motion:reduce){.mascot *{animation:none!important;transition:none!important}}
+.connection-settings{margin:0 0 18px;padding:14px 16px;background:#F4FAFC;border:1px solid #C6DEE5;border-radius:14px}.connection-settings label{display:block;margin:12px 0 6px;font-size:13px;font-weight:600}.connection-settings input{width:100%;padding:11px;border:1px solid #C6DEE5;border-radius:10px;font:inherit}.connection-settings input:focus-visible{outline:3px solid #2F39A9;outline-offset:3px}
 </style>
 </head>
 <body><div class="stage" aria-hidden="true"><div class="spotlight left"></div><div class="spotlight right"></div><div class="curtain left"></div><div class="curtain right"></div></div><div class="emoji-sky" aria-hidden="true"><span style="left:3%;top:5%">☁️</span><span style="right:4%;top:9%">😊</span><span style="left:7%;top:30%">💙</span><span style="right:6%;top:37%">✨</span><span style="left:2%;top:55%">😌</span><span style="right:3%;top:65%">💭</span><span style="left:8%;top:80%">🫧</span><span style="right:9%;top:89%">🌈</span><span style="left:28%;top:95%">⭐</span><span style="right:27%;top:2%">🦋</span></div><main>
 <header><div class="header-stickers" aria-hidden="true"><span class="sticker">🎙️</span><span class="sticker">💙</span></div><span class="eyebrow">VOICE JOURNAL</span><h1>A moment for yourself.</h1><p>Say what’s on your mind. Choose what it means to you.</p></header>
-<section class="panel"><p class="hint">Try: “One moment that stayed with me today…”</p>
+<section class="panel"><details class="connection-settings"><summary>Connect to your PC model server</summary><label for="serverUrl">Model server URL · blank when opened locally</label><input id="serverUrl" type="url" inputmode="url" placeholder="https://your-tunnel.ngrok-free.app" autocomplete="url"><label for="serverToken">Access token · required for a public tunnel</label><input id="serverToken" type="password" autocomplete="off"><p class="hint">For Vercel, enter your PC's HTTPS tunnel URL and the token configured on that PC. The token stays in this page session.</p><div class="controls"><button id="saveConnection" type="button">Connect model server</button></div></details><p class="hint">Try: “One moment that stayed with me today…”</p>
 <div class="controls"><button id="start" disabled>Start speaking</button><button id="stop" disabled>Finish</button><select id="language" hidden><option value="en">English</option></select></div>
 <div id="status" role="status" aria-live="polite">Getting ready…</div><div class="waveform-wrap"><div class="waveform-heading"><span>MICROPHONE WAVEFORM</span><span id="waveformState">Ready when you are</span></div><div class="waveform-stage"><div class="mic-aura" aria-hidden="true"><svg viewBox="0 0 44 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="micGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#49A4BB"/><stop offset="1" stop-color="#15D8B3"/></linearGradient></defs><rect x="12" y="3" width="20" height="36" rx="10" fill="url(#micGlow)"/><path d="M7 28v4a15 15 0 0 0 30 0v-4M22 47v10M13 57h18" fill="none" stroke="url(#micGlow)" stroke-width="3" stroke-linecap="round"/></svg></div><canvas id="waveform" role="img" aria-label="Live microphone waveform. Symmetric bars show recent sound amplitude; short marks indicate silence."></canvas></div></div><div class="meter" hidden><div id="level"></div></div><p class="hint">Speak in English. Highlighted words may change.</p>
 <div class="transcript" role="log" aria-live="polite" aria-label="Live journal transcript"><span id="empty">Your words will appear here.</span><span id="confirmed"></span><span id="partial"></span></div><span id="duration">0.0 seconds captured</span>
@@ -106,9 +107,19 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-v
 <section id="reflection" class="feedback" hidden><h2>Make this entry yours</h2><label for="journalWords">Your words · edit any transcription mistakes</label><textarea id="journalWords" rows="5"></textarea><label for="feeling">How did you feel?</label><select id="feeling"><option value="">Choose your own feeling</option><option>😊 Happy</option><option>😌 Calm</option><option>😔 Sad</option><option>😠 Angry</option><option>😨 Afraid</option><option>😮 Surprised</option><option>😐 Neutral</option><option>💭 Mixed / another feeling</option><option>Not sure / prefer not to say</option></select><label for="note">Anything you want to remember? · optional</label><textarea id="note" rows="2" maxlength="2000"></textarea><div class="controls"><button id="saveEntry">Save on this device</button><button id="downloadEntry">Download entry</button></div><p id="saveStatus" role="status" aria-live="polite"></p><p class="hint">Saved entries stay in this browser. Save or download before starting again.</p></section>
 <details><summary>Technical details</summary><p id="metrics">No measurements yet.</p><button id="saveMetrics" disabled>Save measurements</button></details></section>
 <section class="panel" style="margin-top:18px"><span class="sticker entry-sticker" aria-hidden="true">📔</span><h2>Your entries</h2><div id="entries">No saved entries yet.</div></section>
-<p class="privacy">Audio is not saved. Entries are stored only when you choose, unencrypted in this browser.<br>Inference runs on the host PC; phone audio passes through ngrok. No cloud journal sync.</p></main>
+<p class="privacy">Audio is not saved. Entries are stored only when you choose, unencrypted in this browser.<br>Inference runs on the host PC; remote audio travels through your HTTPS tunnel. No cloud journal sync.</p></main>
 <script>
 const $ = id => document.getElementById(id);
+function apiBase(){
+  const value=$('serverUrl').value.trim();
+  if(!value)return location.origin;
+  let url;
+  try{url=new URL(value);}catch{throw new Error('Enter a valid model server URL.');}
+  const loopback=['localhost','127.0.0.1','[::1]'].includes(url.hostname);
+  if((url.protocol!=='https:'&&!(url.protocol==='http:'&&loopback))||url.username||url.password||url.pathname!=='/'||url.search||url.hash)
+    throw new Error('Use an HTTPS tunnel URL, or HTTP on localhost, without a path.');
+  return url.origin;
+}
 // Waveform: a two-second min/max envelope of the existing PCM stream.
 let waveBins=[],waveCapacity=375,waveFrame=null,waveActive=false,waveLastPaint=0;
 const waveCanvas=$('waveform'),waveContext=waveCanvas.getContext('2d');
@@ -250,13 +261,15 @@ $('start').onclick=async()=>{
     mic=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:false},video:false});
     context=new AudioContext();await context.resume();
     await context.audioWorklet.addModule('/capture-worklet.js');
-    ws=new WebSocket(`${location.protocol==='https:'?'wss:':'ws:'}//${location.host}/stream`);ws.binaryType='arraybuffer';
+    const endpoint=new URL(apiBase());
+    ws=new WebSocket(`${endpoint.protocol==='https:'?'wss:':'ws:'}//${endpoint.host}/stream`);ws.binaryType='arraybuffer';
     const socket=ws;
     const ready=await new Promise((resolve,reject)=>{
-      const timeout=setTimeout(()=>reject(new Error('Local server did not respond.')),10000);
+      const timeout=setTimeout(()=>reject(new Error('The model server did not respond. Check the URL and access token.')),15000);
       socket.onerror=()=>{clearTimeout(timeout);reject(new Error('Cannot connect to the app. Check that the server and ngrok tunnel are running.'));};
-      socket.onclose=()=>{clearTimeout(timeout);reject(new Error('Connection rejected. Refresh the HTTPS app page and try again.'));};
+      socket.onclose=()=>{clearTimeout(timeout);reject(new Error('Connection rejected. Check the model server URL, allowed Vercel origin, and access token.'));};
       socket.onmessage=event=>{clearTimeout(timeout);const m=JSON.parse(event.data);m.type==='ready'?resolve(true):reject(new Error(m.message));};
+      socket.onopen=()=>{const token=$('serverToken').value.trim();if(token)socket.send(JSON.stringify({type:'auth',token}));};
     });
     if(!ready)return;
     socket.onmessage=async event=>{
@@ -307,6 +320,7 @@ $('downloadEntry').onclick=()=>{try{download(JSON.stringify(currentEntry(),null,
 showEntries();
 $('saveMetrics').onclick=()=>{const {confirmed,partial,...metrics}=latest;download(JSON.stringify({...metrics,emotion:latestEmotion},null,2),'session-measurements.json','application/json');};
 window.addEventListener('pagehide',()=>{stopWaveform();mic?.getTracks().forEach(t=>t.stop());ws?.close();});
-async function health(){try{hardware=await(await fetch('/health')).json();controls();if(mode==='idle'&&!latest)status(hardware.message,!hardware.ready&&!hardware.message.startsWith('Loading'));if(mode==='idle'&&!latest)$('emotionInfo').textContent=hardware.emotion?.ready?'Speak for at least four seconds. Emotion updates automatically.':(hardware.emotion?.message??'Emotion loading…');setTimeout(health,3000);}catch{status('Start the local server, then refresh this page.',true);}}
+async function health(){try{const response=await fetch(`${apiBase()}/health`);if(!response.ok)throw new Error(`Model server returned HTTP ${response.status}.`);hardware=await response.json();controls();if(mode==='idle'&&!latest)status(hardware.message,!hardware.ready&&!hardware.message.startsWith('Loading'));if(mode==='idle'&&!latest)$('emotionInfo').textContent=hardware.emotion?.ready?'Speak for at least four seconds. Emotion updates automatically.':(hardware.emotion?.message??'Emotion loading…');setTimeout(health,3000);}catch{status('Cannot reach the model server. Check its URL, tunnel, and allowed Vercel origin.',true);}}
+$('saveConnection').onclick=()=>{try{const endpoint=apiBase();status(`Checking model server at ${new URL(endpoint).host}…`);void health();}catch(error){status(error.message,true);}};
 health();
 </script></body></html>

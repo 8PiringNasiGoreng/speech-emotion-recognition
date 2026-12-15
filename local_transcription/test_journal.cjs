@@ -13,3 +13,18 @@ stored=JSON.stringify([entry]);a.showEntries();assert.equal(nodes.entries.childr
 stored='invalid';a.showEntries();assert.match(nodes.entries.textContent,/unavailable/);
 const next=a.newJournal();assert.notEqual(next.id,j.id);assert.equal(next.voiceEstimates.length,0);
 console.log('Journal tests passed: transcript correction, explicit feeling, no autosave, history, invalid storage, reset.');
+const connectionSource=html.slice(html.indexOf('function apiBase()'),html.indexOf('// Waveform:'));
+const connectionFields={serverUrl:{value:''}};
+const connectionContext={URL,Error,location:{origin:'https://journal.vercel.app'},$:id=>connectionFields[id]};
+vm.createContext(connectionContext);
+vm.runInContext(connectionSource+';this.apiBase=apiBase;',connectionContext);
+assert.equal(connectionContext.apiBase(),'https://journal.vercel.app');
+connectionFields.serverUrl.value='https://example.ngrok-free.app/';
+assert.equal(connectionContext.apiBase(),'https://example.ngrok-free.app');
+connectionFields.serverUrl.value='http://127.0.0.1:8765';
+assert.equal(connectionContext.apiBase(),'http://127.0.0.1:8765');
+for(const value of ['http://example.com','https://example.com/path','https://user@example.com']){
+  connectionFields.serverUrl.value=value;
+  assert.throws(()=>connectionContext.apiBase(),/Use an HTTPS tunnel URL/);
+}
+console.log('Connection tests passed: same-origin, tunnel, localhost, and unsafe URLs.');

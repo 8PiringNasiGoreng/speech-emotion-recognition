@@ -1,0 +1,6 @@
+/*
+!vercel.json
+!local_transcription
+/local_transcription/*
+!/local_transcription/index.html
+!/local_transcription/capture-worklet.js

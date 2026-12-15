@@ -9,8 +9,12 @@ have been removed from the interface.
 
 Run `Setup transcription.cmd` and `Setup emotion.cmd` once, then
 `Start transcription.cmd`. Open http://127.0.0.1:8765. For phone testing, run
-`ngrok http 8765` and open its HTTPS URL. Keep the host PC running. Only one
-recording can run at a time; the microphone audio is processed on the PC.
+`ngrok http 8765` and open its HTTPS URL. To use the Vercel-hosted page, configure
+`APP_ALLOWED_ORIGINS` with the exact Vercel origin and set a random
+`APP_ACCESS_TOKEN` in the same PowerShell session before starting the server.
+Enter the tunnel URL and token in **Connect to your PC model server** on the
+Vercel page. Keep the host PC and tunnel running; only one recording can run at
+a time, and microphone audio is processed on the PC.
 
 ## Journal workflow
 
